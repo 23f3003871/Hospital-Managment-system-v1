@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"> -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> -->
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f3f3f3;
+            font-family: Arial, sans-serif;
+
+        }
+
+        .Form-user {
+            margin: 80px auto;
+
+            background: oklch(83.476% 0.14531 211.713 / 0.192);
+            width: 400px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .t {
+            text-align: center;
+            font-size: large;
+            font-style: italic;
+            background: lightgreen;
+        }
+        .log{
+                text-align: center;
+                line-height: 3;
+        }
+        .b {
+            font-size: 20px;
+            text-align: center;
+
+        }
+        .inp{
+            
+             width: 250px;
+             height: 25px;
+             
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="Form-user">
+
+        <div class="t">
+            <h1 class="title"> Register Form </h1>
+        </div>
+
+        <div class='b'>
+            <form method="POST" action="/register">
+                
+                <p> Username </p>
+                <input  class = "inp" name="username" type="text" class="inp" required>
+                <p>age</p>
+                <input  class = "inp" name="age" type="text" class="inp" required>
+                <p> gender </p>
+                <input  class = "inp" name="gender" type="text" class="inp" required>
+                <p> contact </p>
+                <input  class = "inp" name="contact" type="text" class="inp" required>
+                <p> specialization </p>
+                <input  class = "inp" name="specialization" type="text"  required>
+                <p> department_id </p>
+                <input  class = "inp" name="department" type="text"  required>
+                <p> Password </p>
+                <input  class = "inp" name="password"  type="password" class="pass" required>
+                <br>
+                <div class="radio-group">
+
+            <p>Select Role:</p>
+            <label>
+            <input type="radio" name="role" value="Admin" checked> Admin
+            </label>
+            <label>
+            <input type="radio" name="role" value="Docter"> Docter
+            </label>
+            <label>
+            <input type="radio" name="role" value="Patient"> Patient
+            </label>
+            <br>
+                <button class="register-button" > Register </button>
+            </form>
+        </div>
+
+    <div class = "log">
+         Already have an account?<a href = "/">Login</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

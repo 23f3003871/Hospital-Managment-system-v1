@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of {{dept.name}}</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    <div class="container">
+
+        <header class="header">
+            <h1>Department of {{dept.name}}
+            <span style="font-size: 18px; margin-left: 200px;">
+            <a href="{{ url_for('history', patient_id=pat_id) }}">History</a> |
+            <a href="/">Logout</a>
+            </span>
+            </h1>
+            <button onclick="history.back()" class="back-btn">Back</button>
+
+        </header>
+
+        <section class="overview">
+            <h2>Overview</h2>
+            <p>{{ dept.description }}</p>
+        </section>
+
+        <section class="doctors">
+            <h2>Doctors' List</h2>
+
+            {% if docts %}
+                {% for doctor in docts %}
+                    <div class="doctor-card">
+                        <span class="doctor-name">{{ doctor.name }}</span>
+                        <span> ({{ doctor.specialization }})</span>
+                        <div class="actions">
+                            <a href="/booking/{{ doctor.id }}/{{pat_id}}">
+                                <button>Check Availability</button>
+                            </a>
+                            <a href="/view_doctor/{{ doctor.id }}">
+                                <button>View Details</button>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No doctors registered in this department yet.</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>

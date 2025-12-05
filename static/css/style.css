@@ -1,0 +1,28 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  margin: 20px;
+}
+
+header {
+  background-color: #0066cc;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th {
+  background-color: #007acc;
+  color: white;
+}
+
+td, th {
+  border: 1px solid #ccc;
+  text-align: center;
+}

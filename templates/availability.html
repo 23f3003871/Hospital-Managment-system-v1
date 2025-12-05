@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor's Availability</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        .container {
+            border: 2px solid #333;
+            padding: 20px;
+            width: 400px;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        .day {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .date {
+            width: 100px;
+            text-align: center;
+            padding: 8px;
+            background-color: #c9d5e0;
+            border-radius: 5px;
+        }
+        .slot {
+            padding: 6px 10px;
+            border-radius: 5px;
+            border: 1px solid;
+            cursor: pointer;
+        }
+        /* --- Added color logic --- */
+        .slot.available {
+            color: green;
+            border-color: green;
+        }
+        .slot.booked {
+            color: red;
+            border-color: red;
+        }
+        /* -------------------------- */
+        .slot.selected {
+            background-color: #2196F3;
+            color: white;
+        }
+        .book-btn {
+            margin-top: 20px;
+            text-align: right;
+        }
+        button {
+            padding: 6px 15px;
+            border: 1px solid green;
+            border-radius: 5px;
+            background-color: white;
+            color: green;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: green;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button onclick="history.back()" class="back-btn">Back</button>
+
+        <h2>Doctor's Availability</h2>
+        <!-- <form method="POST" action="/book/{{doc_id}}/{{pat_id}}">
+            {% for date, slots in availability.items() %}
+            <div class="day">
+                <div class="date">{{ date }}</div>
+                {% for slot in slots %}
+                    <label>
+                        <input type="radio" name="selected_slot" value="{{ date }} {{ slot.time }}" style="display:none;">
+                        <span class="slot {{ slot.type }} {% if selected_slot == date ~ ' ' ~ slot.time %}selected{% endif %}">
+                            {{ slot.time }}
+                        </span> 
+                        
+                    </label>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            <div class="book-btn">
+                <button type="submit">book</button>
+            </div>
+        </form> -->
+         <form method="POST" action="/book/{{doc_id}}/{{pat_id}}">
+            {% for date, slots in availability.items() %}
+            <div class="day">
+                <div class="date">{{ date }}</div>
+                {% for slot in slots %}
+                    <label>
+                        <input type="radio" name="selected_slot" value="{{ date }} {{ slot.time }}" style="display:none;">
+                        <!-- Added class based on slot.status -->
+                        <span class="slot {% if slot.status %}booked{% else %}available{% endif %} {% if selected_slot == date ~ ' ' ~ slot.time %}selected{% endif %}">
+                            {{ slot.time }}
+                        </span>
+                    </label>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            <div class="book-btn">
+                <button type="submit">book</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Highlight selected slot when clicked
+        // document.querySelectorAll('.slot').forEach(slot => {
+        //     slot.addEventListener('click', function() {
+        //         document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+        //         this.classList.add('selected');
+        //         this.previousElementSibling.checked = true;
+        //     });
+        // });
+
+
+
+           document.querySelectorAll('.slot').forEach(slot => {
+            slot.addEventListener('click', function() {
+                // 🔴 If booked (status true), prevent selection
+                if (this.classList.contains('booked')) {
+                    alert('This slot is already booked!');
+                    return;
+                }
+
+                // Remove selection from others
+                document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+
+                // Mark this one as selected
+                this.classList.add('selected');
+                this.previousElementSibling.checked = true;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Profile</title>
+
+    <style>
+        .card {
+            width: 420px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin: 40px auto;
+            font-family: Arial, sans-serif;
+            position: relative;
+        }
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .subtitle {
+            color: #333;
+            margin-top: 4px;
+        }
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #e6e6e6;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 8px 18px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .btn.back {
+            background: #666;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="card">
+    
+    <div class="avatar"></div>
+
+    <div class="title">Dr. {{ doctor.name }}</div>
+    <!-- <div class="subtitle">{{ doctor.qualifications }}</div> -->
+    <div class="subtitle">{{ doctor.specialization }}</div>
+
+    <p><strong>{{ doctor.experience }} Years Experience Overall</strong>  
+        <br>({{ doctor.specialist_exp }} years as specialist)
+    </p>
+
+    <p>
+        Dr. {{ doctor.name }} is a {{ doctor.specialization }} in {{ doctor.location }}  
+        and has an experience of {{ doctor.experience }} years in this field.
+    </p>
+
+    <div class="buttons">
+        <a href="{{ url_for('provide_avalibility', doctor_id=doctor.id) }}">
+          <button class="btn">Check Availability</button>
+        </a>
+
+        
+        <button onclick="history.back()" class="back-btn">Back</button>
+        
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard</title>
+    <style>
+        .Form-user {
+            background: rgba(0, 123, 255, 0.1);
+            /* Replaced oklch for broader browser support */
+            width: 100%;
+            padding: 20px;
+            border-radius: 10px;
+
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .search-box input[type="text"] {
+            padding: 4px;
+            font-size: 14px;
+            width: 400px;
+            border-radius: 5px;
+        }
+
+        .view-button {
+
+            background-color: #e7f1ff;
+            border: 1px solid #007bff;
+            color: #007bff;
+            border-radius: 5px;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="Form-user">
+        <h1 style="text-align : center"> Patients' Dashboard</h1>
+        <div>
+            Welcome pqrst
+            <span style="margin-left: 200px;">
+                <a href="/edit-profile" style="text-decoration: none; color: #007bff;">Edit Profile</a> |
+                <a href="/History" style="text-decoration: none; color: #007bff;">History</a> |
+                <a href="/logout" style="text-decoration: none; color: #007bff;">Logout</a>
+            </span>
+            <div class="search-box">
+                <br>
+                <input type="text" placeholder="Cardiology"> <button>view details</button>
+                <br>
+                <input type="text" placeholder="Oncalogy"> <button>view details</button>
+                <br>
+                <input type="text" placeholder="General"> <button>view details</button>
+            </div>
+            <div>
+
+                <p><b>Upcoming Appointments</b></p>
+
+                <table border="0" cellpadding="6">
+                    <tr style ="text-align: center;">
+                        <td>Sr No.</td>
+                        <td>Doctor Name</td>
+                        <td>Deptt</td>
+                        <td>Date</td>
+                        <td>Time</td>
+                    </tr>
+
+                    <tr>
+                        <td>1001.</td>
+                        <td>Dr.abcde</td>
+                        <td>general</td>
+                        <td>24/09/2025</td>
+                        <td>8am - 12pm</td>
+                        <td style="text-align: center; vertical-align: middle; box-shadow: blueviolet;"><button
+                                class="view-button">Cancel</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title or "Patient Dashboard" }}</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f8f9fa;
+    }
+
+    .dashboard {
+      background: white;
+      border-radius: 10px;
+      padding: 20px 30px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    header h2 {
+      margin: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #007bff;
+      margin-left: 10px;
+    }
+
+    h3 {
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td, th {
+      padding: 8px;
+      text-align: center;
+    }
+
+    .dept-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      background-color: #fdfdfd;
+    }
+
+    .view-btn {
+      background-color: #e7f1ff;
+      border: 1px solid #007bff;
+      color: #007bff;
+      border-radius: 5px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .cancel-btn {
+      background-color: white;
+      border: 1px solid red;
+      color: red;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="dashboard">
+    <header>
+      <h2>Welcome {{ patient_name }}</h2>
+      <nav>
+        <a href="{{ url_for('edit_profile_patient',patient_id=patient_id) }}">Edit</a>|
+        <a href="{{ url_for('history',patient_id=patient_id) }}">History</a> |
+        <a href="/">logout</a>
+      </nav>
+    </header>
+
+    <section>
+
+      <h3>Departments</h3>
+      {% for dept in departments %}
+      <div class="dept-row">
+        <span>{{ dept.name }}</span>
+        <form action="{{ url_for('department', dept_id=dept.id,pat_id=patient_id) }}" method="get">
+
+          <button type="submit" class="view-btn">view details</button>
+        </form>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h3>Upcoming Appointments</h3>
+      <table>
+        <tr>
+          <th>Sr No.</th>
+          
+          <th>Doctor Name</th>
+          <th>Deptt</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Action</th>
+        </tr>
+
+        {% for appt in appointments %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          
+          
+
+          <td>{{ appt.doctor_name }}</td>
+          <td>{{ appt.department }}</td>
+          <td>{{ appt.date }}</td>
+          <td>{{ appt.time }}</td>
+          <td>
+            <form action="{{ url_for('cancel', appt_id=appt.id,user_id=appt.Patient_name.id) }}" method="post">
+              <button type="submit" class="cancel-btn">cancel</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No upcoming appointments</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+  </div>
+</body>
+</html>

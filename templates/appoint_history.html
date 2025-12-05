@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments History</title>
+</head>
+<body>
+    <button onclick="history.back()" class="back-btn">Back</button>
+
+     <!-- Assigned Patients -->
+    <div class="card p-3">
+        <h5>Assigned Patients</h5>
+
+        {% for p in assigned_patients %}
+        <div class="d-flex mt-2">
+            <p>{{p.doctor.name}},  {{p.patient.name}}</p>
+
+            <a href="/patient_history/{{ p.patient_id }}/{{p.id}}/{{p.doctor_id}}" class="btn btn-primary btn-sm ms-2">view</a>
+        </div>
+        {% endfor %}
+
+        {% if assigned_patients|length == 0 %}
+        <p class="text-muted mt-3">No assigned patients</p>
+        {% endif %}
+    </div>
+</body>
+</html>

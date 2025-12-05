@@ -1,0 +1,83 @@
+<!-- templates/update_patient_history_simple.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Update Patient History</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background:#f5f5f5; margin:0; padding:20px; }
+    .container { max-width:800px; margin:0 auto; background:#fff; padding:18px; border:1px solid #ddd; border-radius:6px; }
+    h1 { margin:0 0 8px; font-size:20px; }
+    .meta { color:#555; margin-bottom:14px; }
+    label { display:block; margin:8px 0 4px; font-weight:600; }
+    input[type="text"], textarea, select { width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box; }
+    textarea { min-height:70px; resize:vertical; }
+    .row { display:flex; gap:12px; }
+    .col { flex:1; }
+    .col-sm { width:220px; }
+    .meds { border:1px solid #eee; padding:10px; border-radius:4px; background:#fafafa; }
+    .med-row { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+    .med-row input { flex:1; }
+    .actions { display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
+    .note { color:#2e8b57; font-size:13px; }
+    .btn { background:#2e8b57; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Update Patient History</h1>
+     <br>
+     <button onclick="history.back()" class="back-btn">Back</button>
+    <div class="meta">
+      Patient Name: <strong>{{ patient.name }}</strong><br />
+      <!-- Department: <strong>{{ patient.department or '—' }}</strong> -->
+    </div>
+
+    <form method="post" action="{{ url_for('update_patient', id=patient.id, appoint_id=appoint_id,doctor_id=doctor_id) }}">
+      {%- if csrf_token is defined %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {%- endif %}
+
+    <label for="diagnosis">Diagnosis</label>
+      <input id="diagnosis" name="diagnosis" type="text" value="{{ history.diagnosis if history is defined else '' }}" placeholder="Enter diagnosis">
+
+
+     
+      <label for="prescription">Prescription</label>
+      <textarea id="prescription" name="prescription" placeholder="Prescription details">{{ history.prescription if history is defined else '' }}</textarea>
+    <label for="notes">Notes</label>
+      <input id="notes" name="notes" type="text"  placeholder="Enter Notes">
+
+      <!-- <div style="margin-top:12px;">
+        <label>Medicines</label>
+        <div class="meds">
+          Provide a few medicine input rows. Server will receive med_name[] and med_dose[] arrays.
+               You can increase or decrease these static rows as needed (no JS).
+          <div class="med-row">
+            <input type="text" name="med_name[]" placeholder="Medicine 1 name" value="{{ medicines[0].name if medicines is defined and medicines|length > 0 else '' }}">
+            <input type="text" name="med_dose[]" placeholder="dose (e.g. 1-0-1)" value="{{ medicines[0].dose if medicines is defined and medicines|length > 0 else '' }}" style="width:110px;">
+          </div>
+
+          <div class="med-row">
+            <input type="text" name="med_name[]" placeholder="Medicine 2 name" value="{{ medicines[1].name if medicines is defined and medicines|length > 1 else '' }}">
+            <input type="text" name="med_dose[]" placeholder="dose (e.g. 0-1-1)" value="{{ medicines[1].dose if medicines is defined and medicines|length > 1 else '' }}" style="width:110px;">
+          </div>
+
+          <div class="med-row">
+            <input type="text" name="med_name[]" placeholder="Medicine 3 name" value="{{ medicines[2].name if medicines is defined and medicines|length > 2 else '' }}">
+            <input type="text" name="med_dose[]" placeholder="dose (e.g. 1-0-0)" value="{{ medicines[2].dose if medicines is defined and medicines|length > 2 else '' }}" style="width:110px;">
+          </div>
+
+          If you want more empty rows by default, copy another med-row. On server, ignore empty names.
+        </div>
+      </div> -->
+
+      <div class="actions">
+        <!-- <div class="note">Students can add/remove fields on the server side (no JS required).</div> -->
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

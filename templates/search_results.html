@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+</head>
+<body>
+
+<h2>Search Results for: "{{ query }}"</h2>
+
+<button onclick="history.back()" class="back-btn">Back</button>
+<hr>
+
+<h3>Doctors</h3>
+{% if doctors %}
+    <ul>
+    {% for doc in doctors %}
+        <li>
+            {{ doc.name }} – {{ doc.specialization }}
+            <a href="{{ url_for('edit_doctor', id=doc.id) }}">edit</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No matching doctors found.</p>
+{% endif %}
+
+<hr>
+
+<h3>Patients</h3>
+{% if patients %}
+    <ul>
+    {% for p in patients %}
+        <li>
+            {{ p.name }} – {{ p.gender }}
+            <a href="{{ url_for('edit_patient', id=p.id) }}">edit</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No matching patients found.</p>
+{% endif %}
+
+<hr>
+
+<h3>Departments</h3>
+{% if departments %}
+    <ul>
+    {% for dept in departments %}
+        <li>
+            {{ dept.name }} – {{ dept.description }}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No matching departments found.</p>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            width: 90%;
+            margin: auto;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+        .back-btn {
+            float: right;
+            background: #e6f0ff;
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: 1px solid #3b7cff;
+            text-decoration: none;
+            color: #3b7cff;
+            font-size: 14px;
+        }
+        .info {
+            margin-top: 40px;
+            line-height: 1.6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 15px;
+        }
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        table th {
+            background: #f0f0f0;
+            text-align: left;
+        }
+        .visit-no {
+            width: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Patient History</h2>
+    <button onclick="history.back()" class="back-btn">Back</button>
+
+    <div class="info">
+        <strong>Patient Name:</strong> {{ patient.name }} <br>
+        <strong>Doctor's Name:</strong> {{ doctor.name }} <br>
+        <strong>Department:</strong> {{ doctor.specialization }}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="visit-no">Visit No.</th>
+            
+                
+                <th>Diagnosis</th>
+                <th>Prescription</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for visit in history %}
+            <tr>
+                <td>{{ loop.index }}.</td>
+                <td>{{ visit.diagnosis }}</td>
+                <td>{{ visit.prescription }}</td>
+                <td>{{ visit.notes }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
